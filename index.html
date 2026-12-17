@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NanoHire — карточка кандидата (прототип)</title>
+<meta name="claude:search" content="Кликабельный прототип переработанной карточки кандидата для рекрутингового сервиса. Сверху блок решения с баллом и раскладкой, чек-лист требований по группам и кнопка следующего шага. Похож на интерфейс ATS.">
+<style>
+:root{--bg:#f4f2fb;--card:#fff;--ink:#1d1a2b;--mut:#6d6a80;--line:#e6e3f2;--pri:#6c4cf1;--pri-s:#ece8ff;--ok:#1f9d55;--no:#d23b3b;--unk:#b7791f;--unk-s:#fff3d6;--sel:#94a3b8;--selink:#334155;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131f;--card:#1f1c2e;--ink:#f1eefc;--mut:#a09cb8;--line:#332f48;--pri:#9a82ff;--pri-s:#2c2650;--ok:#4cc582;--no:#ff7b7b;--unk:#f0b84d;--unk-s:#3b2f14;--sel:#5b5775;--selink:#e4e1f5}}
+:root[data-theme="dark"]{--bg:#15131f;--card:#1f1c2e;--ink:#f1eefc;--mut:#a09cb8;--line:#332f48;--pri:#9a82ff;--pri-s:#2c2650;--ok:#4cc582;--no:#ff7b7b;--unk:#f0b84d;--unk-s:#3b2f14;--sel:#5b5775;--selink:#e4e1f5}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 12px}
+.card{max-width:760px;margin:0 auto;background:var(--card);border-radius:20px;border:1px solid var(--line);padding:22px;display:grid;gap:18px}
+header{display:flex;gap:14px;align-items:flex-start}
+.av{width:56px;height:56px;border-radius:50%;background:var(--pri-s);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+h1{margin:0;font-size:22px;line-height:1.2}
+.sub{color:var(--mut);font-size:14px;margin-top:2px}.sub a{color:var(--pri);text-decoration:none}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--pri-s);color:var(--pri);white-space:nowrap}.chip.n{background:var(--bg);color:var(--mut)}
+.tools{margin-left:auto;display:grid;gap:4px;text-align:right;font-size:12px}
+.tools button{border:0;background:none;color:var(--mut);font:inherit;cursor:pointer;padding:0}.tools button:hover{color:var(--ink)}
+.decision{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
+.srow{display:flex;gap:18px;align-items:center}
+.ring{--p:99;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:68px;height:68px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:28px}
+.bars{display:grid;gap:10px;flex:1}
+.bar{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}.bar span:first-child{width:86px}
+.bar i{height:6px;border-radius:9px;background:var(--line);overflow:hidden;flex:1;max-width:260px}.bar i s{display:block;height:100%;background:var(--pri)}
+.bar span:last-child{color:var(--ink);font-weight:600}
+.warn{display:flex;gap:4px;align-items:center;background:var(--unk-s);color:var(--unk);border-radius:10px;padding:8px 12px;font-size:13px}
+.verdict{font-weight:600;font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);height:40px;padding:0 16px;border-radius:12px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--pri)}.btn.p{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}.btn.d{color:var(--no)}
+.btn.md{height:32px;border-radius:8px;font-size:14px}.btn:disabled{color:var(--mut);cursor:default}
+.sel{position:relative}.sel select{appearance:none;-webkit-appearance:none;height:40px;border:1px solid var(--sel);border-radius:8px;background:var(--card);color:var(--selink);font:inherit;font-size:14px;padding:0 36px 0 16px;cursor:pointer}
+.sel svg{position:absolute;right:12px;top:12px;pointer-events:none;color:var(--selink)}
+.crow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.crow .sub{margin:0;font-size:13px}
+.ch{margin-left:auto;display:flex;gap:6px}.ch button{border:0;background:none;padding:0;cursor:pointer;width:34px;height:34px;border-radius:50%}.ch svg{width:34px;height:34px;display:block}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.grp{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:8px;padding:0 14px;height:44px;cursor:pointer;font-weight:600;font-size:14px;background:var(--bg);user-select:none}
+.gh+.gb,.gb+.gh{border-top:1px solid var(--line)}.gb{display:block}.gb:not(:last-child){border-bottom:0}
+.g.shut .gb{display:none}.g+.g .gh{border-top:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.gh .cnt{margin-left:auto;display:flex;gap:2px;align-items:center;color:var(--mut);font-weight:400;font-size:13px}
+.gh .cnt svg{transition:transform .15s}.g.shut .cnt svg{transform:rotate(180deg)}
+.it{border-top:1px solid var(--line);padding:10px 14px}.gb .it:first-child{border-top:1px solid var(--line)}
+.it-h{display:flex;gap:12px;align-items:center;min-height:24px;cursor:pointer;font-size:14px}
+.it-h .req{flex:1}.must{font-size:11px;color:var(--mut);margin-left:6px}
+.ev{display:none;margin-top:6px;color:var(--mut);font-size:13px}.it.open .ev{display:block}
+.empty{color:var(--ink);font-size:14px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--mut);padding:10px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+.pane{display:none;font-size:14px}.pane.on{display:block}.pane p{margin:0 0 8px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;font:inherit;font-size:14px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s}.toast.on{opacity:1}
+@media (max-width:560px){header{flex-wrap:wrap}.srow{flex-direction:column;align-items:flex-start}.ch{margin-left:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="chev" viewBox="0 0 16 16"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<main class="card">
+  <header>
+    <div class="av">МД</div>
+    <div>
+      <h1>Машурян Давид</h1>
+      <div class="sub">Senior Product Manager · develotex.io</div>
+      <div class="sub">Вакансия: <a href="#">Менеджер продуктов ИИ</a></div>
+      <div class="meta"><span class="chip n">Этап: Задачи · 4 дня</span><span class="chip n">hh отклик</span><span class="chip">Опыт управления</span><span class="chip">Рост в карьере</span></div>
+    </div>
+    <div class="tools"><button data-t="Ссылка скопирована">Поделиться</button><button data-t="Карточка скачивается">Скачать</button><button data-t="Выберите вакансию">На другую вакансию</button></div>
+  </header>
+
+  <section class="decision">
+    <div class="srow">
+      <div class="ring"><b>99</b></div>
+      <div class="bars">
+        <div class="bar"><span>Требования</span><i><s style="width:100%"></s></i><span>50/50</span></div>
+        <div class="bar"><span>Обязанности</span><i><s style="width:98%"></s></i><span>49/50</span></div>
+      </div>
+    </div>
+    <div class="warn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 6v2.67M8 11.33h.01M6.86 2.57L1.21 12a1.33 1.33 0 001.14 2h11.3a1.33 1.33 0 001.14-2L9.14 2.57a1.33 1.33 0 00-2.28 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Оценка предварительная: проверено 3 из 5 требований</div>
+    <div class="verdict">Подходит по всем проверенным. 2 требования ещё не проверены. Кандидат настаивает на звонке.</div>
+  </section>
+
+  <section>
+    <div class="acts">
+      <button class="btn p" data-t="Телефон скопирован: +7 (92…)">Позвонить</button>
+      <button class="btn" data-t="Кандидат приглашён на интервью">Пригласить на интервью</button>
+      <button class="btn d" data-t="Открыто окно отказа">Отказать</button>
+      <div class="sel"><select aria-label="Сменить этап"><option>Этап: Задачи</option><option>Связаться</option><option>Интервью</option><option>Документы</option></select><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="crow"><span class="sub">Предпочитает звонок · +7 (92…)</span>
+      <div class="ch">
+        <button title="WhatsApp" data-t="Открыт WhatsApp"><svg viewBox="0 0 34 34" fill="none"><path fill="#25D366" fill-rule="evenodd" d="M29.05 4.94A16.9 16.9 0 0017.07 0C7.74 0 .15 7.55.14 16.83c0 2.97.78 5.87 2.26 8.42L0 33.98l8.97-2.34a17 17 0 008.1 2.04h0C26.4 33.68 34 26.13 34 16.85c0-4.5-1.76-8.73-4.95-11.91zM17.07 30.84c-2.53 0-5-.68-7.17-1.95l-.51-.3-5.33 1.39 1.42-5.16-.33-.53a13.9 13.9 0 01-2.15-7.43c0-7.71 6.32-13.99 14.08-13.99 3.76 0 7.29 1.46 9.95 4.1a13.9 13.9 0 014.12 9.92c0 7.72-6.32 14-14.07 14zm7.72-10.48c-.42-.21-2.5-1.23-2.89-1.37-.39-.14-.67-.21-.95.21-.28.42-1.09 1.37-1.34 1.65-.25.28-.5.32-.92.11-.42-.21-1.79-.65-3.4-2.08a12.7 12.7 0 01-2.35-2.9c-.25-.42-.03-.65.18-.86.19-.19.42-.49.64-.74.21-.25.28-.42.42-.7.14-.28.07-.53-.04-.74-.1-.21-.95-2.28-1.3-3.12-.35-.82-.69-.71-.95-.72h-.81c-.28 0-.74.1-1.13.52-.39.42-1.48 1.44-1.48 3.51 0 2.07 1.52 4.07 1.73 4.35.21.28 2.98 4.53 7.22 6.35 1.01.43 1.8.69 2.41.89 1.01.32 1.94.27 2.67.16.81-.12 2.5-1.02 2.85-2 .35-.98.35-1.82.25-2-.1-.18-.39-.28-.81-.49z"/></svg></button>
+        <button title="Telegram" data-t="Открыт Telegram"><svg viewBox="0 0 34 34" fill="none"><defs><linearGradient id="tg" x1="17" y1="0" x2="17" y2="33.7" gradientUnits="userSpaceOnUse"><stop stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="17" cy="17" r="17" fill="url(#tg)"/><path fill="#fff" fill-rule="evenodd" d="M7.69 16.82c4.96-2.15 8.26-3.58 9.91-4.28 4.72-1.97 5.71-2.31 6.35-2.32.14 0 .45.03.66.2.17.14.21.33.24.47.03.14.06.44.03.67-.26 2.69-1.36 9.22-1.93 12.22-.24 1.27-.71 1.7-1.16 1.74-.99.09-1.74-.65-2.69-1.28-1.5-.98-2.34-1.59-3.8-2.55-1.69-1.1-.6-1.71.37-2.7.25-.26 4.6-4.22 4.68-4.58.01-.04.01-.21-.09-.3-.1-.08-.24-.05-.36-.02-.16.03-2.54 1.62-7.17 4.74-.68.47-1.29.7-1.84.68-.61-.01-1.77-.34-2.65-.63-1.06-.34-1.91-.52-1.84-1.11.04-.31.47-.63 1.26-.95z"/></svg></button>
+        <button title="MAX" data-t="Открыт MAX"><svg viewBox="0 0 34 34" fill="none"><defs><linearGradient id="mx" x1="4" y1="25.9" x2="34" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#44CCFF"/><stop offset=".662" stop-color="#5533EE"/><stop offset="1" stop-color="#9933DD"/></linearGradient></defs><rect width="34" height="34" rx="8.5" fill="url(#mx)"/><path fill="#fff" fill-rule="evenodd" d="M17.28 29.86c-2.55 0-3.74-.37-5.8-1.86-1.3 1.68-5.43 2.99-5.61.75 0-1.68-.37-3.1-.79-4.65-.5-1.91-1.07-4.04-1.07-7.13 0-7.37 6.04-12.91 13.2-12.91 7.17 0 12.78 5.81 12.78 12.97.03 7.05-5.66 12.79-12.71 12.83zm.1-19.43c-3.49-.18-6.2 2.23-6.8 6.02-.5 3.13.38 6.95 1.14 7.15.36.09 1.27-.64 1.83-1.2a6.3 6.3 0 003.15 1.12c3.61.17 6.7-2.58 6.94-6.19.14-3.62-2.64-6.68-6.26-6.89z"/></svg></button>
+        <button title="hh" data-t="Открыт чат hh"><svg viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="#FF0002"/><path fill="#fff" d="M25.27 14.49c-.51-.53-1.24-.82-2.14-.82-1.11 0-1.96.45-2.45 1.29v-4.19h-2.57v11.48h2.57v-4.04c0-.94.19-1.54.48-1.9.28-.35.67-.49 1.1-.49.38 0 .68.12.88.34.21.22.33.57.33 1.05v5.04h2.57v-5.53c0-.94-.27-1.7-.78-2.23zm-11.5-.82c-1.11 0-1.96.45-2.45 1.29v-4.19H8.74v11.48h2.57v-4.04c0-.94.19-1.54.48-1.9.28-.35.68-.49 1.1-.49.38 0 .68.12.88.34.21.22.33.57.33 1.05v5.04h2.57v-5.53c0-.94-.27-1.7-.79-2.23-.5-.53-1.23-.81-2.12-.81z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lbl">Соответствие требованиям</div>
+    <div class="grp">
+      <div class="g">
+        <div class="gh"><span class="dot" style="background:var(--no)"></span>Не подходит<span class="cnt">0<svg width="16" height="16"><use href="#chev"/></svg></span></div>
+        <div class="gb"><div class="it empty">Нет несоответствий</div></div>
+      </div>
+      <div class="g">
+        <div class="gh"><span class="dot" style="background:var(--unk)"></span>Не проверено<span class="cnt">2<svg width="16" height="16"><use href="#chev"/></svg></span></div>
+        <div class="gb">
+          <div class="it"><div class="it-h"><span class="req">Английский не ниже B2<span class="must">Обязательное</span></span><button class="btn md ask">Спросить</button></div></div>
+          <div class="it"><div class="it-h"><span class="req">Готов к гибриду в Москве</span><button class="btn md ask">Спросить</button></div></div>
+        </div>
+      </div>
+      <div class="g">
+        <div class="gh"><span class="dot" style="background:var(--ok)"></span>Подходит<span class="cnt">3<svg width="16" height="16"><use href="#chev"/></svg></span></div>
+        <div class="gb">
+          <div class="it"><div class="it-h"><span class="req">Высшее образование<span class="must">Обязательное</span></span></div><div class="ev">Резюме: прикладная математика и физика, магистр, МФТИ, 2017.</div></div>
+          <div class="it"><div class="it-h"><span class="req">Опыт в продукте или ИТ-проектах от 2 лет</span></div><div class="ev">Резюме: develotex.io, Senior PM, 2022–2026; МегаФон, 2020–2021.</div></div>
+          <div class="it"><div class="it-h"><span class="req">Опыт с AI/ML-продуктами от 1 года</span></div><div class="ev">Резюме: develotex.io, ИИ-направление.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <nav><button class="on" data-p="c">Комментарии</button><button data-p="r">Резюме</button><button data-p="h">Чат hh</button><button data-p="o">История откликов  2</button></nav>
+    <div style="padding-top:14px">
+      <div class="pane on" id="c"><textarea rows="2" placeholder="Написать комментарий"></textarea><p class="sub" style="margin-top:10px;font-size:13px">NanoHire · 09.12.2026, 17:49 — Задачи. Настаивает созвониться.</p></div>
+      <div class="pane" id="r"><p>develotex.io — Senior Product Manager / Builder, 2022–2026</p><p>МегаФон — менеджер по продукту, 2020–2021</p><p>Норильский никель — менеджер по продукту, 2019</p></div>
+      <div class="pane" id="h"><p class="sub">Переписка с кандидатом на hh.</p></div>
+      <div class="pane" id="o"><p>Менеджер продуктов ИИ — Задачи (текущая)</p><p>Product Owner — отказ, 118 дней назад</p></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var T=document.getElementById('toast'),tm;
+function toast(s){T.textContent=s;T.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){T.classList.remove('on')},1800)}
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){toast(b.dataset.t)}});
+document.querySelectorAll('.gh').forEach(function(h){h.onclick=function(){h.parentNode.classList.toggle('shut')}});
+document.querySelectorAll('.it-h').forEach(function(h){h.onclick=function(e){if(e.target.closest('.ask'))return;h.parentNode.classList.toggle('open')}});
+document.querySelectorAll('.ask').forEach(function(b){b.onclick=function(){b.textContent='Вопрос отправлен';b.disabled=true;toast('Вопрос добавлен в чат с кандидатом')}});
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('nav button,.pane').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')}});
+</script>
+</body>
+</html>
